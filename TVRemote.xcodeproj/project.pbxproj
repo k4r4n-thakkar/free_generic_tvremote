@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0272198FA97B98783CB4F852 /* TVInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAD01877D0BB529B3DAAB7D /* TVInput.swift */; };
+		05B31F1613E11953FCF1C2EE /* ConnectionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78AF4737EA3053B112D8A06 /* ConnectionStatus.swift */; };
+		072C4823849D77E8DDE2E832 /* WebSocketClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A306690368D30FFB0A00E710 /* WebSocketClient.swift */; };
+		0894F7B5EC3C44C2D7DBBC72 /* TVDiscoveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2563AF9FD33AC6CF0DFBD49 /* TVDiscoveryService.swift */; };
+		08D03E97056DAC514B4A0BEB /* TVDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DD3F4E987E227ABB910EA0D /* TVDevice.swift */; };
+		0C7634BD5F2AC99832049E86 /* RemoteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216A4B465BAD6D994303DB54 /* RemoteButton.swift */; };
+		1240F06EEB01EB01DEE87AF0 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FC577E9050D4732B2569454F /* Preview Assets.xcassets */; };
+		14D36D3FF6192B6DC6749546 /* NetworkInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698BFFDCE2780FEC0A6B0F48 /* NetworkInfo.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* LocalNetworkAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F60718293A4B5C6D /* LocalNetworkAccess.swift */; };
+		162D836C7C50E6AD190F4643 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7657EE23CC8EEB739B6ECF6F /* RootView.swift */; };
+		53125B63EBF30E11A5DF8C0D /* TouchpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E928DD394579759CCD43BAA /* TouchpadView.swift */; };
+		5F5F64FCDEA0884553CDB152 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 141C9B1D8A76ECB208C1DCA1 /* Theme.swift */; };
+		60806CCADB13A66D691AA719 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D1DC5883666BE1617FD5113 /* Haptics.swift */; };
+		76922DDC7DDB85BB9295680F /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56BF0D5768C71492A33AB95E /* DeviceListView.swift */; };
+		7E4F0AE183DA4AC748FB243E /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7734723F2C71858DCD529B /* AppModel.swift */; };
+		841CE89CA3B9C53E3E3989C4 /* RemoteCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BDAE14061DBE8ACFD71673 /* RemoteCommand.swift */; };
+		87B0717BB85F93C78383ADE3 /* TVBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D5BF0E08297B896C50F1F30 /* TVBrand.swift */; };
+		8FF0D1F088A4B862523C6374 /* WakeOnLAN.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B5E2C34795659ECDB608F0 /* WakeOnLAN.swift */; };
+		98B02E9D6E94A31C281B6D81 /* TVRemoteClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E55EBE2F74887567D617EE4E /* TVRemoteClient.swift */; };
+		A19E067B67CB721D5785367F /* DemoTVScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF183F255B6CC274D8FB942B /* DemoTVScreen.swift */; };
+		A274CA329BBD1D9257D506C7 /* LGWebOSClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA77C9D482F7F1512D0C173 /* LGWebOSClient.swift */; };
+		AC190AAF34274ED0F65F0C39 /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18732B383D7BAE08F502DD9 /* CredentialStore.swift */; };
+		B5F0602C59E4608D3B5B9404 /* TVAppItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B6751C49DFF5797D23B1D87 /* TVAppItem.swift */; };
+		BD6351E2E6F1E2353286B157 /* RemoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A7D0402EABF07913783498 /* RemoteView.swift */; };
+		C9D3F34982F04BA333FA5C7C /* AppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E09D429B1E1A761322875F /* AppsView.swift */; };
+		CAB2F3C639C00284F27091D4 /* TVRemoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D9370E31FC3CF26B25724C /* TVRemoteApp.swift */; };
+		DB249DB9D0FF833647E29581 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 32BB636196F91ED59D7A4919 /* Assets.xcassets */; };
+		FCB697623FE60A4F29F3BFB2 /* DemoTVClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBAA70AFE690E4A7EF1553C /* DemoTVClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		141C9B1D8A76ECB208C1DCA1 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1CBAA70AFE690E4A7EF1553C /* DemoTVClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTVClient.swift; sourceTree = "<group>"; };
+		216A4B465BAD6D994303DB54 /* RemoteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteButton.swift; sourceTree = "<group>"; };
+		32BB636196F91ED59D7A4919 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3D5BF0E08297B896C50F1F30 /* TVBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVBrand.swift; sourceTree = "<group>"; };
+		51E09D429B1E1A761322875F /* AppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppsView.swift; sourceTree = "<group>"; };
+		56BF0D5768C71492A33AB95E /* DeviceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListView.swift; sourceTree = "<group>"; };
+		5B6751C49DFF5797D23B1D87 /* TVAppItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVAppItem.swift; sourceTree = "<group>"; };
+		5E7734723F2C71858DCD529B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		698BFFDCE2780FEC0A6B0F48 /* NetworkInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInfo.swift; sourceTree = "<group>"; };
+		B2C3D4E5F60718293A4B5C6D /* LocalNetworkAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNetworkAccess.swift; sourceTree = "<group>"; };
+		69BDAE14061DBE8ACFD71673 /* RemoteCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommand.swift; sourceTree = "<group>"; };
+		7657EE23CC8EEB739B6ECF6F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		7DD3F4E987E227ABB910EA0D /* TVDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVDevice.swift; sourceTree = "<group>"; };
+		7E928DD394579759CCD43BAA /* TouchpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchpadView.swift; sourceTree = "<group>"; };
+		8CAD01877D0BB529B3DAAB7D /* TVInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVInput.swift; sourceTree = "<group>"; };
+		9D1DC5883666BE1617FD5113 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		A18732B383D7BAE08F502DD9 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
+		A306690368D30FFB0A00E710 /* WebSocketClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketClient.swift; sourceTree = "<group>"; };
+		B0A7D0402EABF07913783498 /* RemoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteView.swift; sourceTree = "<group>"; };
+		B2563AF9FD33AC6CF0DFBD49 /* TVDiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVDiscoveryService.swift; sourceTree = "<group>"; };
+		B78AF4737EA3053B112D8A06 /* ConnectionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatus.swift; sourceTree = "<group>"; };
+		C0D9370E31FC3CF26B25724C /* TVRemoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVRemoteApp.swift; sourceTree = "<group>"; };
+		CAF9B6B99962BF5C22648242 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D7B5E2C34795659ECDB608F0 /* WakeOnLAN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeOnLAN.swift; sourceTree = "<group>"; };
+		E55EBE2F74887567D617EE4E /* TVRemoteClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVRemoteClient.swift; sourceTree = "<group>"; };
+		EEA77C9D482F7F1512D0C173 /* LGWebOSClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGWebOSClient.swift; sourceTree = "<group>"; };
+		EF183F255B6CC274D8FB942B /* DemoTVScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTVScreen.swift; sourceTree = "<group>"; };
+		F5BF48AA40CAD7891EB709FC /* TVRemote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TVRemote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC577E9050D4732B2569454F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4F6F5CC3FCCF73F75AE9CCF4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5928955287B8089ED2177128 = {
+			isa = PBXGroup;
+			children = (
+				F9A4578ED47D5FA5DDDE96E1 /* TVRemote */,
+				BF7A2D27A78D590BDEF15AF2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		78EF4B0EA3FDA2A792BCF074 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				51E09D429B1E1A761322875F /* AppsView.swift */,
+				EF183F255B6CC274D8FB942B /* DemoTVScreen.swift */,
+				56BF0D5768C71492A33AB95E /* DeviceListView.swift */,
+				216A4B465BAD6D994303DB54 /* RemoteButton.swift */,
+				B0A7D0402EABF07913783498 /* RemoteView.swift */,
+				7657EE23CC8EEB739B6ECF6F /* RootView.swift */,
+				7E928DD394579759CCD43BAA /* TouchpadView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		95DF61116CBC7317336DBE03 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A18732B383D7BAE08F502DD9 /* CredentialStore.swift */,
+				1CBAA70AFE690E4A7EF1553C /* DemoTVClient.swift */,
+				EEA77C9D482F7F1512D0C173 /* LGWebOSClient.swift */,
+				B2C3D4E5F60718293A4B5C6D /* LocalNetworkAccess.swift */,
+				698BFFDCE2780FEC0A6B0F48 /* NetworkInfo.swift */,
+				B2563AF9FD33AC6CF0DFBD49 /* TVDiscoveryService.swift */,
+				E55EBE2F74887567D617EE4E /* TVRemoteClient.swift */,
+				D7B5E2C34795659ECDB608F0 /* WakeOnLAN.swift */,
+				A306690368D30FFB0A00E710 /* WebSocketClient.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A5F37CE1C9C1E455B62F0A8F /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				FC577E9050D4732B2569454F /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		BD92F63B254E2039AE1AC349 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				5E7734723F2C71858DCD529B /* AppModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		BF7A2D27A78D590BDEF15AF2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5BF48AA40CAD7891EB709FC /* TVRemote.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CA608C0B22E7B6F9B389BDDD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B78AF4737EA3053B112D8A06 /* ConnectionStatus.swift */,
+				69BDAE14061DBE8ACFD71673 /* RemoteCommand.swift */,
+				5B6751C49DFF5797D23B1D87 /* TVAppItem.swift */,
+				3D5BF0E08297B896C50F1F30 /* TVBrand.swift */,
+				7DD3F4E987E227ABB910EA0D /* TVDevice.swift */,
+				8CAD01877D0BB529B3DAAB7D /* TVInput.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F53F7E4C8B49D8CDBB6CB503 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				9D1DC5883666BE1617FD5113 /* Haptics.swift */,
+				141C9B1D8A76ECB208C1DCA1 /* Theme.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		F9A4578ED47D5FA5DDDE96E1 /* TVRemote */ = {
+			isa = PBXGroup;
+			children = (
+				C0D9370E31FC3CF26B25724C /* TVRemoteApp.swift */,
+				CA608C0B22E7B6F9B389BDDD /* Models */,
+				95DF61116CBC7317336DBE03 /* Services */,
+				BD92F63B254E2039AE1AC349 /* ViewModels */,
+				78EF4B0EA3FDA2A792BCF074 /* Views */,
+				F53F7E4C8B49D8CDBB6CB503 /* Support */,
+				32BB636196F91ED59D7A4919 /* Assets.xcassets */,
+				CAF9B6B99962BF5C22648242 /* Info.plist */,
+				A5F37CE1C9C1E455B62F0A8F /* Preview Content */,
+			);
+			path = TVRemote;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* TVRemote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F707ED8CFBC457F7F618ECA6 /* Build configuration list for PBXNativeTarget "TVRemote" */;
+			buildPhases = (
+				F2AB5FB218DA8B84623F4557 /* Sources */,
+				4F6F5CC3FCCF73F75AE9CCF4 /* Frameworks */,
+				55B558C7EF820E6E00E5993B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TVRemote;
+			productName = TVRemote;
+			productReference = F5BF48AA40CAD7891EB709FC /* TVRemote.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 16.4;
+					};
+				};
+			};
+			buildConfigurationList = 9D908D8792E5642B2623649E /* Build configuration list for PBXProject "TVRemote" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5928955287B8089ED2177128;
+			productRefGroup = BF7A2D27A78D590BDEF15AF2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* TVRemote */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55B558C7EF820E6E00E5993B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1240F06EEB01EB01DEE87AF0 /* Preview Assets.xcassets in Resources */,
+				DB249DB9D0FF833647E29581 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F2AB5FB218DA8B84623F4557 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05B31F1613E11953FCF1C2EE /* ConnectionStatus.swift in Sources */,
+				841CE89CA3B9C53E3E3989C4 /* RemoteCommand.swift in Sources */,
+				B5F0602C59E4608D3B5B9404 /* TVAppItem.swift in Sources */,
+				87B0717BB85F93C78383ADE3 /* TVBrand.swift in Sources */,
+				08D03E97056DAC514B4A0BEB /* TVDevice.swift in Sources */,
+				0272198FA97B98783CB4F852 /* TVInput.swift in Sources */,
+				AC190AAF34274ED0F65F0C39 /* CredentialStore.swift in Sources */,
+				FCB697623FE60A4F29F3BFB2 /* DemoTVClient.swift in Sources */,
+				A274CA329BBD1D9257D506C7 /* LGWebOSClient.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* LocalNetworkAccess.swift in Sources */,
+				14D36D3FF6192B6DC6749546 /* NetworkInfo.swift in Sources */,
+				0894F7B5EC3C44C2D7DBBC72 /* TVDiscoveryService.swift in Sources */,
+				98B02E9D6E94A31C281B6D81 /* TVRemoteClient.swift in Sources */,
+				8FF0D1F088A4B862523C6374 /* WakeOnLAN.swift in Sources */,
+				072C4823849D77E8DDE2E832 /* WebSocketClient.swift in Sources */,
+				60806CCADB13A66D691AA719 /* Haptics.swift in Sources */,
+				5F5F64FCDEA0884553CDB152 /* Theme.swift in Sources */,
+				CAB2F3C639C00284F27091D4 /* TVRemoteApp.swift in Sources */,
+				7E4F0AE183DA4AC748FB243E /* AppModel.swift in Sources */,
+				C9D3F34982F04BA333FA5C7C /* AppsView.swift in Sources */,
+				A19E067B67CB721D5785367F /* DemoTVScreen.swift in Sources */,
+				76922DDC7DDB85BB9295680F /* DeviceListView.swift in Sources */,
+				0C7634BD5F2AC99832049E86 /* RemoteButton.swift in Sources */,
+				BD6351E2E6F1E2353286B157 /* RemoteView.swift in Sources */,
+				162D836C7C50E6AD190F4643 /* RootView.swift in Sources */,
+				53125B63EBF30E11A5DF8C0D /* TouchpadView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		17234DA728CB8FFFA593E13A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"TVRemote/Preview Content\"";
+				DEVELOPMENT_TEAM = Z5WHXS66DS;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TVRemote/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Free TV Remote";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freetvremote.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		189D56DE85F89520581145D8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		30547E9EC5F49CB55604B54F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		339F2120A275E8028CC42767 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"TVRemote/Preview Content\"";
+				DEVELOPMENT_TEAM = Z5WHXS66DS;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TVRemote/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Free TV Remote";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freetvremote.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9D908D8792E5642B2623649E /* Build configuration list for PBXProject "TVRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				189D56DE85F89520581145D8 /* Debug */,
+				30547E9EC5F49CB55604B54F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F707ED8CFBC457F7F618ECA6 /* Build configuration list for PBXNativeTarget "TVRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				339F2120A275E8028CC42767 /* Debug */,
+				17234DA728CB8FFFA593E13A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
