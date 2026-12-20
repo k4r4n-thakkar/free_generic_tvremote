@@ -4,23 +4,23 @@ final class CredentialStore {
     static let shared = CredentialStore()
 
     private let defaults = UserDefaults.standard
-    private let keysKey = "tvremote.clientKeys"
     private let devicesKey = "tvremote.savedDevices"
+    private let legacyKeysKey = "tvremote.clientKeys"
+
+    init() {
+        migrateLegacyKeysIfNeeded()
+    }
 
     func clientKey(for host: String) -> String? {
-        keys()[host]
+        KeychainStore.string(for: host)
     }
 
     func saveClientKey(_ key: String, for host: String) {
-        var all = keys()
-        all[host] = key
-        defaults.set(all, forKey: keysKey)
+        KeychainStore.set(key, for: host)
     }
 
     func clearClientKey(for host: String) {
-        var all = keys()
-        all.removeValue(forKey: host)
-        defaults.set(all, forKey: keysKey)
+        KeychainStore.delete(host)
     }
 
     func savedDevices() -> [TVDevice] {
@@ -35,7 +35,11 @@ final class CredentialStore {
         }
     }
 
-    private func keys() -> [String: String] {
-        defaults.dictionary(forKey: keysKey) as? [String: String] ?? [:]
+    private func migrateLegacyKeysIfNeeded() {
+        guard let legacy = defaults.dictionary(forKey: legacyKeysKey) as? [String: String] else { return }
+        for (host, key) in legacy {
+            KeychainStore.set(key, for: host)
+        }
+        defaults.removeObject(forKey: legacyKeysKey)
     }
 }

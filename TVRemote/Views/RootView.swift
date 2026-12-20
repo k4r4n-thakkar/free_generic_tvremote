@@ -9,16 +9,23 @@ struct RootView: View {
                 RemoteView(client: demo, demoClient: demo)
             } else if let lg = model.lgClient {
                 RemoteView(client: lg, demoClient: nil)
+            } else if let samsung = model.samsungClient {
+                RemoteView(client: samsung, demoClient: nil)
+            } else if let roku = model.rokuClient {
+                RemoteView(client: roku, demoClient: nil)
             } else {
                 DeviceListView()
             }
         }
         .animation(.easeInOut(duration: 0.2), value: model.isRemotePresented)
         .task {
+            #if DEBUG
             await applyLaunchArguments()
+            #endif
         }
     }
 
+    #if DEBUG
     private func applyLaunchArguments() async {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-demo") {
@@ -27,11 +34,19 @@ struct RootView: View {
                 await model.demoClient?.send(command)
             }
         } else if let index = args.firstIndex(of: "-connect"), args.indices.contains(index + 1) {
-            await model.addManual(host: args[index + 1], name: "LG TV")
+            let brand = launchBrand(from: args)
+            await model.addManual(host: args[index + 1], name: "TV", brand: brand)
             if let command = launchCommand(from: args) {
-                await model.lgClient?.send(command)
+                await model.sendToActiveRemote(command)
             }
         }
+    }
+
+    private func launchBrand(from args: [String]) -> TVBrand {
+        guard let index = args.firstIndex(of: "-brand"), args.indices.contains(index + 1) else {
+            return .generic
+        }
+        return TVBrand(rawValue: args[index + 1]) ?? .generic
     }
 
     private func launchCommand(from args: [String]) -> RemoteCommand? {
@@ -46,4 +61,5 @@ struct RootView: View {
         default: return nil
         }
     }
+    #endif
 }

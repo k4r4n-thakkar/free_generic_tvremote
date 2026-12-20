@@ -6,7 +6,7 @@ struct DemoTVScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("SIMULATED TV")
+                Text("DEMO TV")
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(Theme.muted)
                 Spacer()
@@ -35,7 +35,7 @@ struct DemoTVScreen: View {
                         .foregroundStyle(Theme.muted)
                 }
             }
-            .frame(height: 110)
+            .frame(height: 96)
         }
         .padding(12)
         .background(Theme.panel)

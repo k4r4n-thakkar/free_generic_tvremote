@@ -8,7 +8,7 @@ struct TouchpadView<Client: ObservableObject & TVRemoteClient>: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                Text("Drag to move the LG pointer. Tap to click.")
+                Text("Drag to move the TV pointer. Tap to click.")
                     .font(.footnote)
                     .foregroundStyle(Theme.muted)
                 RoundedRectangle(cornerRadius: 24, style: .continuous)

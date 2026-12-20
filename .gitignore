@@ -8,6 +8,7 @@ DerivedData/
 *.ipa
 *.dSYM.zip
 *.dSYM
+*.xcarchive
 timeline.xctimeline
 playground.xcworkspace
 xcuserdata/
@@ -25,3 +26,18 @@ xcuserdata/
 __pycache__/
 *.pyc
 .venv/
+
+# Local secrets and signing material
+.env
+.env.*
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+ExportOptions.plist
+
+# Internal App Store notes, listing drafts, and submission screenshots
+docs/APP_STORE.md
+docs/APP_STORE_LISTING.md
+AppStore/

@@ -5,6 +5,8 @@ struct DeviceListView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var manualHost = ""
     @State private var manualName = ""
+    @State private var manualBrand: TVBrand = .generic
+    @State private var showingAbout = false
 
     var body: some View {
         NavigationStack {
@@ -13,6 +15,15 @@ struct DeviceListView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         header
+                        if let banner = model.banner {
+                            Text(banner)
+                                .font(.footnote)
+                                .foregroundStyle(Theme.muted)
+                                .padding(16)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Theme.panel)
+                                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        }
                         demoCard
                         scanCard
                         deviceSection(title: "Saved TVs", devices: model.savedDevices)
@@ -30,6 +41,9 @@ struct DeviceListView: View {
             .navigationTitle("Free TV Remote")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("About") { showingAbout = true }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Add IP") { model.showingAddDevice = true }
                 }
@@ -37,7 +51,19 @@ struct DeviceListView: View {
             .sheet(isPresented: $model.showingAddDevice) {
                 addSheet
             }
+            .sheet(isPresented: $showingAbout) {
+                AboutView()
+            }
             .task {
+                #if DEBUG
+                let args = ProcessInfo.processInfo.arguments
+                if args.contains("-about") {
+                    showingAbout = true
+                }
+                if args.contains("-skipScan") {
+                    return
+                }
+                #endif
                 await model.scan()
             }
             .onChange(of: scenePhase) { _, phase in
@@ -52,7 +78,7 @@ struct DeviceListView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Control your TV over Wi-Fi")
                 .font(.title2.weight(.semibold))
-            Text("Built first for LG webOS. No account, no ads, and no cloud.")
+            Text("No account, no ads, and no cloud. Compatible with webOS, Samsung, and Roku TVs on the same network.")
                 .foregroundStyle(Theme.muted)
         }
     }
@@ -73,7 +99,7 @@ struct DeviceListView: View {
                     Text("Demo Living Room TV")
                         .font(.headline)
                         .foregroundStyle(.white)
-                    Text("Try every button in the iPhone Simulator")
+                    Text("Try every remote button without a TV")
                         .font(.subheadline)
                         .foregroundStyle(Theme.muted)
                 }
@@ -86,6 +112,7 @@ struct DeviceListView: View {
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
+        .accessibilityHint("Opens a demo television so you can try the remote")
     }
 
     private var scanCard: some View {
@@ -102,14 +129,14 @@ struct DeviceListView: View {
             Button {
                 Task { await model.scan() }
             } label: {
-                Label(model.discovery.isScanning ? "Scanning…" : "Scan for LG TVs", systemImage: "dot.radiowaves.left.and.right")
+                Label(model.discovery.isScanning ? "Scanning…" : "Scan for TVs", systemImage: "dot.radiowaves.left.and.right")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
             }
             .buttonStyle(.borderedProminent)
             .disabled(model.discovery.isScanning)
             if model.discovery.localNetworkDenied {
-                Text("On the iPhone, open Settings → Privacy & Security → Local Network and turn on Free TV Remote.")
+                Text("Open Settings → Privacy & Security → Local Network and turn on Free TV Remote.")
                     .font(.footnote)
                     .foregroundStyle(Theme.muted)
             }
@@ -160,9 +187,12 @@ struct DeviceListView: View {
 
     private var helpCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("LG setup")
+            Text("Connect a TV")
                 .font(.headline)
-            Text("Keep the iPhone and TV on the same Wi-Fi, and allow Local Network access. If Scan misses the TV, add its IP from the TV network settings. On first connect, accept the pairing prompt on the TV.")
+            Text("Keep the phone and TV on the same Wi-Fi, then allow Local Network access. If Scan misses the TV, add its IP from the TV network settings. Samsung and webOS TVs ask you to allow the remote on first connect. On Roku, enable Settings → System → Advanced system settings → Control by mobile apps.")
+                .font(.footnote)
+                .foregroundStyle(Theme.muted)
+            Text(AppSupport.disclaimer)
                 .font(.footnote)
                 .foregroundStyle(Theme.muted)
         }
@@ -179,7 +209,12 @@ struct DeviceListView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 TextField("Name (optional)", text: $manualName)
-                Text("Use the TV’s IP from Settings → Network. For the Mac mock TV, enter 127.0.0.1.")
+                Picker("TV type", selection: $manualBrand) {
+                    ForEach(TVBrand.manualChoices) { brand in
+                        Text(brand.manualLabel).tag(brand)
+                    }
+                }
+                Text("Use the TV’s IP address from its network settings. Auto-detect checks for webOS, Samsung, and Roku.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -190,7 +225,7 @@ struct DeviceListView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Connect") {
-                        Task { await model.addManual(host: manualHost, name: manualName) }
+                        Task { await model.addManual(host: manualHost, name: manualName, brand: manualBrand) }
                     }
                     .disabled(manualHost.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }

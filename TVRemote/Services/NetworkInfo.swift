@@ -61,4 +61,9 @@ enum NetworkInfo {
         }
         return trimmed
     }
+
+    static func urlHost(_ host: String) -> String {
+        let normalized = normalizedHost(host)
+        return normalized.contains(":") ? "[\(normalized)]" : normalized
+    }
 }

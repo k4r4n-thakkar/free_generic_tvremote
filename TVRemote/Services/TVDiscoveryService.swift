@@ -6,7 +6,7 @@ final class TVDiscoveryService: ObservableObject {
     @Published private(set) var devices: [TVDevice] = []
     @Published private(set) var isScanning = false
     @Published private(set) var localNetworkDenied = false
-    @Published private(set) var statusMessage = "Scan your Wi-Fi for LG TVs, or add one by IP."
+    @Published private(set) var statusMessage = "Scan your Wi-Fi for TVs, or add one by IP."
 
     func scan() async {
         guard !isScanning else { return }
@@ -43,36 +43,63 @@ final class TVDiscoveryService: ObservableObject {
         async let ssdp = discoverSSDP()
         let nearby = await bonjour + ssdp
         for device in nearby {
-            found[device.host] = device
+            found[device.host] = preferred(found[device.host], device)
         }
         publish(found)
 
-        statusMessage = "Checking the local network for LG ports…"
+        statusMessage = "Checking the local network for compatible TVs…"
         let ports = await scanSubnet()
         for device in ports {
-            found[device.host] = device
+            found[device.host] = preferred(found[device.host], device)
         }
         publish(found)
 
         isScanning = false
         let liveCount = devices.filter { !$0.isDemo }.count
         if liveCount == 0 {
-            statusMessage = "No LG TVs found. Add the TV IP from the TV network settings."
+            statusMessage = "No TVs found. Add the TV IP from the TV network settings."
         } else {
             statusMessage = "Found \(liveCount) TV\(liveCount == 1 ? "" : "s")."
         }
     }
 
-    func device(forManualHost host: String, name: String) -> TVDevice {
+    func device(forManualHost host: String, name: String, brand: TVBrand) async -> TVDevice {
         let host = NetworkInfo.normalizedHost(host)
+        if brand != .generic, brand != .demo {
+            return TVDevice(
+                id: host,
+                name: name.isEmpty ? "\(brand.displayName) (\(host))" : name,
+                host: host,
+                brand: brand,
+                macAddress: nil,
+                lastSeen: Date()
+            )
+        }
+        if var detected = await TVBrandDetector.identify(host: host) {
+            if !name.isEmpty {
+                detected.name = name
+            }
+            return detected
+        }
         return TVDevice(
             id: host,
-            name: name.isEmpty ? "LG TV (\(host))" : name,
+            name: name.isEmpty ? "TV (\(host))" : name,
             host: host,
-            brand: .lg,
+            brand: .generic,
             macAddress: nil,
             lastSeen: Date()
         )
+    }
+
+    private func preferred(_ existing: TVDevice?, _ incoming: TVDevice) -> TVDevice {
+        guard let existing else { return incoming }
+        if existing.brand == .generic { return incoming }
+        if incoming.name.hasPrefix("TV (") == false, existing.name.hasPrefix("TV (") {
+            var merged = incoming
+            merged.macAddress = incoming.macAddress ?? existing.macAddress
+            return merged
+        }
+        return existing.brand == incoming.brand ? incoming : existing
     }
 
     private func publish(_ found: [String: TVDevice]) {
@@ -85,18 +112,11 @@ final class TVDiscoveryService: ObservableObject {
         for endpoint in endpoints {
             guard let resolved = await BonjourBrowser.resolveHost(endpoint) else { continue }
             let host = NetworkInfo.normalizedHost(resolved)
-            let isLG = await Self.isWebOSHost(host)
-            guard isLG else { continue }
-            devices.append(
-                TVDevice(
-                    id: host,
-                    name: endpoint.name.isEmpty ? "LG TV (\(host))" : endpoint.name,
-                    host: host,
-                    brand: .lg,
-                    macAddress: nil,
-                    lastSeen: Date()
-                )
-            )
+            guard var device = await TVBrandDetector.identify(host: host) else { continue }
+            if !endpoint.name.isEmpty {
+                device.name = endpoint.name
+            }
+            devices.append(device)
         }
         return devices
     }
@@ -122,18 +142,30 @@ final class TVDiscoveryService: ObservableObject {
         }
         let location = headers["LOCATION"] ?? ""
         let server = (headers["SERVER"] ?? "") + " " + (headers["ST"] ?? "") + " " + (headers["USN"] ?? "")
-        let looksLikeLG = server.localizedCaseInsensitiveContains("LG")
-            || server.localizedCaseInsensitiveContains("webos")
-            || server.localizedCaseInsensitiveContains("lge")
-            || location.contains(":3000")
-            || location.contains(":3001")
-        guard looksLikeLG, let url = URL(string: location), let rawHost = url.host else { return nil }
+        guard let url = URL(string: location), let rawHost = url.host else { return nil }
         let host = NetworkInfo.normalizedHost(rawHost)
+        let brand: TVBrand?
+        if server.localizedCaseInsensitiveContains("roku") || location.contains(":8060") {
+            brand = .roku
+        } else if server.localizedCaseInsensitiveContains("samsung")
+                    || server.localizedCaseInsensitiveContains("RemoteControlReceiver")
+                    || location.contains(":8001") {
+            brand = .samsung
+        } else if server.localizedCaseInsensitiveContains("LG")
+                    || server.localizedCaseInsensitiveContains("webos")
+                    || server.localizedCaseInsensitiveContains("lge")
+                    || location.contains(":3000")
+                    || location.contains(":3001") {
+            brand = .lg
+        } else {
+            brand = nil
+        }
+        guard let brand else { return nil }
         return TVDevice(
             id: host,
-            name: "LG TV (\(host))",
+            name: "\(brand.displayName) (\(host))",
             host: host,
-            brand: .lg,
+            brand: brand,
             macAddress: nil,
             lastSeen: Date()
         )
@@ -155,15 +187,7 @@ final class TVDiscoveryService: ObservableObject {
 
             func enqueue(_ host: String) {
                 group.addTask {
-                    guard await Self.isWebOSHost(host) else { return nil }
-                    return TVDevice(
-                        id: host,
-                        name: "LG TV (\(host))",
-                        host: host,
-                        brand: .lg,
-                        macAddress: nil,
-                        lastSeen: Date()
-                    )
+                    await TVBrandDetector.identify(host: host)
                 }
             }
 
@@ -185,14 +209,14 @@ final class TVDiscoveryService: ObservableObject {
         }
     }
 
-    nonisolated private static func isWebOSHost(_ host: String) async -> Bool {
+    nonisolated static func isWebOSHost(_ host: String) async -> Bool {
         async let secure = isPortOpen(host: host, port: 3001, timeout: 0.9)
         async let insecure = isPortOpen(host: host, port: 3000, timeout: 0.9)
         let (open3001, open3000) = await (secure, insecure)
         return open3001 || open3000
     }
 
-    nonisolated private static func isPortOpen(host: String, port: UInt16, timeout: TimeInterval) async -> Bool {
+    nonisolated static func isPortOpen(host: String, port: UInt16, timeout: TimeInterval) async -> Bool {
         await withCheckedContinuation { continuation in
             let connection = NWConnection(
                 host: NWEndpoint.Host(host),
@@ -398,6 +422,8 @@ private final class SSDPSession: @unchecked Sendable {
     private func sendSearches() {
         let searches = [
             "urn:lge-com:service:webos-second-screen:1",
+            "urn:samsung.com:device:RemoteControlReceiver:1",
+            "roku:ecp",
             "urn:schemas-upnp-org:device:MediaRenderer:1",
             "ssdp:all"
         ]

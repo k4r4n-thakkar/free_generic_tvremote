@@ -157,7 +157,8 @@ final class WebSocketClient: @unchecked Sendable {
         let key = Data(keyBytes).base64EncodedString()
         let path = url.path.isEmpty ? "/" : url.path
         let query = url.query.map { "?\($0)" } ?? ""
-        let host = url.host ?? ""
+        let rawHost = url.host ?? ""
+        let host = rawHost.contains(":") ? "[\(rawHost)]" : rawHost
         let port = url.port ?? ((url.scheme == "wss") ? 443 : 80)
         let request = """
         GET \(path)\(query) HTTP/1.1\r

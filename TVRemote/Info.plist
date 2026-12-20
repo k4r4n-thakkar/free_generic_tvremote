@@ -20,10 +20,14 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 Free TV Remote. All rights reserved.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Free TV Remote finds LG and other TVs on your Wi-Fi and sends remote commands to them.</string>
+	<string>Free TV Remote uses your local Wi-Fi to find compatible TVs and send remote-control commands. The app does not send this traffic to the internet.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_airplay._tcp</string>

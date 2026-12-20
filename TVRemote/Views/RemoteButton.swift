@@ -6,7 +6,7 @@ struct RemoteButton: View {
     var fill: Color = Theme.button
     var foreground: Color = .white
     var width: CGFloat? = nil
-    var height: CGFloat = 52
+    var height: CGFloat = 48
     var action: () -> Void
 
     var body: some View {
@@ -31,5 +31,22 @@ struct RemoteButton: View {
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title ?? accessibilityName)
+    }
+
+    private var accessibilityName: String {
+        switch systemName {
+        case "chevron.up": return "Up"
+        case "chevron.down": return "Down"
+        case "chevron.left": return "Left"
+        case "chevron.right": return "Right"
+        case "plus": return "Increase"
+        case "minus": return "Decrease"
+        case "backward.fill": return "Rewind"
+        case "play.fill": return "Play"
+        case "pause.fill": return "Pause"
+        case "forward.fill": return "Fast forward"
+        default: return systemName ?? "Button"
+        }
     }
 }

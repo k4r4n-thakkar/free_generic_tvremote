@@ -16,4 +16,5 @@ protocol TVRemoteClient: AnyObject {
     func disconnect()
     func send(_ command: RemoteCommand) async
     func refreshState() async
+    func switchInput(_ input: TVInput) async
 }

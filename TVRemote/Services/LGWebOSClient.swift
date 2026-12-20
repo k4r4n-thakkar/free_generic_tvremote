@@ -158,8 +158,9 @@ final class LGWebOSClient: ObservableObject, TVRemoteClient {
     }
 
     private func openControlSocket() async throws -> WebSocketClient {
-        let secureURL = URL(string: "wss://\(device.host):3001/")!
-        let insecureURL = URL(string: "ws://\(device.host):3000/")!
+        let host = NetworkInfo.urlHost(device.host)
+        let secureURL = URL(string: "wss://\(host):3001/")!
+        let insecureURL = URL(string: "ws://\(host):3000/")!
 
         return try await withThrowingTaskGroup(of: WebSocketClient?.self, returning: WebSocketClient.self) { group in
             group.addTask {
@@ -328,7 +329,7 @@ final class LGWebOSClient: ObservableObject, TVRemoteClient {
         guard var path = payload["socketPath"] as? String else { return }
         if path.hasPrefix("ws://") == false && path.hasPrefix("wss://") == false {
             let scheme = "wss"
-            path = "\(scheme)://\(device.host):3001\(path.hasPrefix("/") ? path : "/\(path)")"
+            path = "\(scheme)://\(NetworkInfo.urlHost(device.host)):3001\(path.hasPrefix("/") ? path : "/\(path)")"
         }
         if let url = URL(string: path) {
             let pointer = WebSocketClient(url: url)

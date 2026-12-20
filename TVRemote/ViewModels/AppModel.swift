@@ -7,6 +7,8 @@ final class AppModel: ObservableObject {
     @Published var savedDevices: [TVDevice] = []
     @Published var demoClient: DemoTVClient?
     @Published var lgClient: LGWebOSClient?
+    @Published var samsungClient: SamsungTVClient?
+    @Published var rokuClient: RokuTVClient?
     @Published var showingAddDevice = false
     @Published var banner: String?
 
@@ -23,7 +25,7 @@ final class AppModel: ObservableObject {
     }
 
     var isRemotePresented: Bool {
-        demoClient != nil || lgClient != nil
+        demoClient != nil || lgClient != nil || samsungClient != nil || rokuClient != nil
     }
 
     func scan() async {
@@ -45,38 +47,90 @@ final class AppModel: ObservableObject {
             return
         }
         closeRemote()
-        remember(device)
-        let client = LGWebOSClient(device: device)
-        lgClient = client
-        bind(client)
-        await client.connect()
-        if client.status == .connected {
-            remember(client.device)
-            Haptics.success()
-        } else if case .failed = client.status {
-            Haptics.error()
+        banner = nil
+        var resolved = device
+        if resolved.brand == .generic {
+            if let detected = await TVBrandDetector.identify(host: resolved.host) {
+                resolved = detected
+                if !device.name.isEmpty, device.name != "TV (\(device.host))" {
+                    resolved.name = device.name
+                }
+            } else {
+                banner = "Could not identify that TV. Choose webOS, Samsung, or Roku when adding by IP."
+                return
+            }
+        }
+        remember(resolved)
+        switch resolved.brand {
+        case .samsung:
+            let client = SamsungTVClient(device: resolved)
+            samsungClient = client
+            bind(client)
+            await client.connect()
+            finishOpen(status: client.status, device: client.device)
+        case .roku:
+            let client = RokuTVClient(device: resolved)
+            rokuClient = client
+            bind(client)
+            await client.connect()
+            finishOpen(status: client.status, device: client.device)
+        case .lg, .generic, .demo:
+            let client = LGWebOSClient(device: resolved)
+            lgClient = client
+            bind(client)
+            await client.connect()
+            finishOpen(status: client.status, device: client.device)
         }
     }
 
-    func addManual(host: String, name: String) async {
+    func addManual(host: String, name: String, brand: TVBrand = .generic) async {
         let trimmed = NetworkInfo.normalizedHost(host)
         guard !trimmed.isEmpty else { return }
-        let device = discovery.device(forManualHost: trimmed, name: name.trimmingCharacters(in: .whitespacesAndNewlines))
+        let device = await discovery.device(
+            forManualHost: trimmed,
+            name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+            brand: brand
+        )
         showingAddDevice = false
         await open(device)
+    }
+
+    func sendToActiveRemote(_ command: RemoteCommand) async {
+        if let demoClient {
+            await demoClient.send(command)
+        } else if let lgClient {
+            await lgClient.send(command)
+        } else if let samsungClient {
+            await samsungClient.send(command)
+        } else if let rokuClient {
+            await rokuClient.send(command)
+        }
     }
 
     func closeRemote() {
         demoClient?.disconnect()
         lgClient?.disconnect()
+        samsungClient?.disconnect()
+        rokuClient?.disconnect()
         demoClient = nil
         lgClient = nil
+        samsungClient = nil
+        rokuClient = nil
     }
 
     func forget(_ device: TVDevice) {
         savedDevices.removeAll { $0.id == device.id }
         CredentialStore.shared.saveDevices(savedDevices)
         CredentialStore.shared.clearClientKey(for: device.host)
+    }
+
+    private func finishOpen(status: ConnectionStatus, device: TVDevice) {
+        if status == .connected {
+            remember(device)
+            Haptics.success()
+        } else if case .failed = status {
+            Haptics.error()
+        }
     }
 
     private func remember(_ device: TVDevice) {

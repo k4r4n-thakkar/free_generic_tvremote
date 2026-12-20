@@ -16,7 +16,7 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
         ZStack {
             Theme.background.ignoresSafeArea()
             ScrollView {
-                VStack(spacing: 14) {
+                VStack(spacing: 10) {
                     topBar
                     statusCard
                     if let demoClient {
@@ -31,8 +31,8 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
                     if showNumbers { numberPad }
                 }
                 .padding(.horizontal, 18)
-                .padding(.top, 8)
-                .padding(.bottom, 12)
+                .padding(.top, 4)
+                .padding(.bottom, 16)
             }
         }
         .sheet(isPresented: $showApps) { AppsView(client: client) }
@@ -145,26 +145,26 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
 
     private var dpad: some View {
         VStack(spacing: 8) {
-            RemoteButton(systemName: "chevron.up", width: 72, height: 56) {
+            RemoteButton(systemName: "chevron.up", width: 72, height: 50) {
                 Task { await client.send(.up) }
             }
             HStack(spacing: 8) {
-                RemoteButton(systemName: "chevron.left", width: 72, height: 56) {
+                RemoteButton(systemName: "chevron.left", width: 72, height: 50) {
                     Task { await client.send(.left) }
                 }
-                RemoteButton(title: "OK", fill: Theme.ok, width: 72, height: 56) {
+                RemoteButton(title: "OK", fill: Theme.ok, width: 72, height: 50) {
                     Task { await client.send(.ok) }
                 }
-                RemoteButton(systemName: "chevron.right", width: 72, height: 56) {
+                RemoteButton(systemName: "chevron.right", width: 72, height: 50) {
                     Task { await client.send(.right) }
                 }
             }
-            RemoteButton(systemName: "chevron.down", width: 72, height: 56) {
+            RemoteButton(systemName: "chevron.down", width: 72, height: 50) {
                 Task { await client.send(.down) }
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, 4)
         .background(Theme.panel)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
@@ -251,10 +251,6 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
     }
 
     private func switchInput(_ input: TVInput) async {
-        if let demoClient {
-            await demoClient.switchInput(input)
-        } else if let lg = client as? LGWebOSClient {
-            await lg.switchInput(input)
-        }
+        await client.switchInput(input)
     }
 }

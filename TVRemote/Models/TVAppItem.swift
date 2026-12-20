@@ -17,4 +17,22 @@ struct TVAppItem: Identifiable, Hashable {
         TVAppItem(id: "com.webos.app.hdmi2", name: "HDMI 2", symbolName: "cable.connector"),
         TVAppItem(id: "com.palm.app.settings", name: "Settings", symbolName: "gearshape.fill")
     ]
+
+    static let samsungPresets: [TVAppItem] = [
+        TVAppItem(id: "3201907018807", name: "Netflix", symbolName: "play.rectangle.fill"),
+        TVAppItem(id: "111299001912", name: "YouTube", symbolName: "play.rectangle.on.rectangle.fill"),
+        TVAppItem(id: "3201910019365", name: "Prime Video", symbolName: "film.fill"),
+        TVAppItem(id: "3201901017640", name: "Disney+", symbolName: "sparkles.tv.fill"),
+        TVAppItem(id: "3201807016597", name: "Apple TV", symbolName: "apple.logo"),
+        TVAppItem(id: "3201606009684", name: "Spotify", symbolName: "music.note")
+    ]
+
+    static let rokuPresets: [TVAppItem] = [
+        TVAppItem(id: "12", name: "Netflix", symbolName: "play.rectangle.fill"),
+        TVAppItem(id: "837", name: "YouTube", symbolName: "play.rectangle.on.rectangle.fill"),
+        TVAppItem(id: "13", name: "Prime Video", symbolName: "film.fill"),
+        TVAppItem(id: "291097", name: "Disney+", symbolName: "sparkles.tv.fill"),
+        TVAppItem(id: "551012", name: "Apple TV", symbolName: "apple.logo"),
+        TVAppItem(id: "22297", name: "Spotify", symbolName: "music.note")
+    ]
 }
