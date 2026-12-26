@@ -88,9 +88,17 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
                     .font(.caption2)
                     .foregroundStyle(Theme.muted)
             }
-            if case .failed = client.status {
+            if model.isRecoveringConnection, client.status != .connected {
+                Text("Reconnecting…")
+                    .font(.caption.weight(.semibold))
+            } else if case .failed = client.status {
                 Button("Retry") {
-                    Task { await client.connect() }
+                    Task { await model.recoverConnectionIfNeeded() }
+                }
+                .font(.caption.weight(.semibold))
+            } else if client.status == .disconnected {
+                Button("Reconnect") {
+                    Task { await model.recoverConnectionIfNeeded() }
                 }
                 .font(.caption.weight(.semibold))
             }

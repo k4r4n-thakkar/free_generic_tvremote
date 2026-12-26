@@ -5,6 +5,7 @@ final class CredentialStore {
 
     private let defaults = UserDefaults.standard
     private let devicesKey = "tvremote.savedDevices"
+    private let lastHostKey = "tvremote.lastHost"
     private let legacyKeysKey = "tvremote.clientKeys"
 
     init() {
@@ -33,6 +34,25 @@ final class CredentialStore {
         if let data = try? JSONEncoder().encode(persistable) {
             defaults.set(data, forKey: devicesKey)
         }
+    }
+
+    func lastHost() -> String? {
+        let host = defaults.string(forKey: lastHostKey)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return host.isEmpty ? nil : host
+    }
+
+    func saveLastHost(_ host: String) {
+        let normalized = NetworkInfo.normalizedHost(host)
+        guard !normalized.isEmpty, normalized != "demo" else { return }
+        defaults.set(normalized, forKey: lastHostKey)
+    }
+
+    func clearLastHost(ifMatching host: String? = nil) {
+        if let host, lastHost() != NetworkInfo.normalizedHost(host) {
+            return
+        }
+        defaults.removeObject(forKey: lastHostKey)
     }
 
     private func migrateLegacyKeysIfNeeded() {

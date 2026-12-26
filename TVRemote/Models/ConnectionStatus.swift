@@ -22,4 +22,13 @@ enum ConnectionStatus: Equatable {
     var isBusy: Bool {
         self == .connecting || self == .pairing
     }
+
+    var needsReconnect: Bool {
+        switch self {
+        case .disconnected, .failed:
+            return true
+        case .idle, .connecting, .pairing, .connected:
+            return false
+        }
+    }
 }

@@ -58,6 +58,7 @@ Then in the Simulator, tap **Add IP**, choose the matching TV type, and enter `1
 4. On webOS or Samsung, accept the pairing prompt on the TV.
 5. On Roku, enable **Settings → System → Advanced system settings → Control by mobile apps**.
 6. For power-on from standby, enable the TV’s mobile power-on or Wake-on-LAN option.
+7. After the first successful connection, opening the app reconnects to that TV automatically. If the TV is briefly unreachable, the app retries on its own.
 
 ## Support pages
 
