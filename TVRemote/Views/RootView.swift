@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -22,6 +23,16 @@ struct RootView: View {
             #if DEBUG
             await applyLaunchArguments()
             #endif
+            await model.restoreLastRemoteIfNeeded()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await model.handleBecameActive() }
+            }
+        }
+        .onChange(of: model.activeStatus) { _, status in
+            guard let status, status.needsReconnect else { return }
+            Task { await model.recoverConnectionIfNeeded() }
         }
     }
 

@@ -13,9 +13,13 @@ struct AboutView: View {
                     }
                     section(title: "Privacy") {
                         Text(AppSupport.privacyPolicy)
+                        Link("Privacy policy", destination: AppSupport.privacyPolicyURL)
+                            .font(.headline)
                     }
                     section(title: "Support") {
                         Text("Email \(AppSupport.email) for help with pairing, discovery, or other issues.")
+                        Link("Support page", destination: AppSupport.supportURL)
+                            .font(.headline)
                         if let url = AppSupport.mailtoURL {
                             Link("Contact support", destination: url)
                                 .font(.headline)
