@@ -62,7 +62,12 @@ Then in the Simulator, tap **Add IP**, choose the matching TV type, and enter `1
 
 ## Support pages
 
-Public privacy and support pages live in `docs/privacy-policy.html` and `docs/support.html`. Host those files on HTTPS before an App Store submission.
+Public privacy and support pages live in `docs/privacy-policy.html` and `docs/support.html`.
+
+- Privacy policy: https://free-tv-remote.pages.dev/privacy-policy
+- Support: https://free-tv-remote.pages.dev/support
+
+App Store listing copy, review notes, and the submission checklist are in `docs/app-store.md`.
 
 ## Notes
 
