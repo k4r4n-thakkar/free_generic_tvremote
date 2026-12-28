@@ -9,7 +9,7 @@ final class RokuPrivateListening {
     var onStatus: ((String) -> Void)?
 
     private let host: String
-    private var controlSocket: WebSocketClient?
+    private var socket: WebSocketClient?
     private var receiveTask: Task<Void, Never>?
     private var rtpSocket: Int32 = -1
     private var rtcpSocket: Int32 = -1
@@ -41,7 +41,7 @@ final class RokuPrivateListening {
 
     func start() async throws {
         stop(sendGoodbye: false)
-        guard NetworkInfo.wifiIPv4Address() != nil else {
+        guard let localAddress = NetworkInfo.wifiIPv4Address() else {
             throw PrivateListeningError.missingLocalAddress
         }
         try openSockets()
@@ -51,9 +51,9 @@ final class RokuPrivateListening {
         guard let url = URL(string: "ws://\(NetworkInfo.urlHost(host)):8060/ecp-session") else {
             throw PrivateListeningError.televisionRejected
         }
-        let controlSocket = WebSocketClient(url: url, subprotocol: "ecp-2", origin: "Android")
-        self.controlSocket = controlSocket
-        try await controlSocket.connect(timeout: 6)
+        let socket = WebSocketClient(url: url, subprotocol: "ecp-2", origin: "Android")
+        self.socket = socket
+        try await socket.connect(timeout: 6)
         startReceiveLoop()
 
         do {
@@ -78,8 +78,8 @@ final class RokuPrivateListening {
         }
         receiveTask?.cancel()
         receiveTask = nil
-        controlSocket?.close()
-        controlSocket = nil
+        socket?.close()
+        socket = nil
         audioWaiter?.resume(throwing: PrivateListeningError.timedOut)
         audioWaiter = nil
         closeSockets()
@@ -125,7 +125,7 @@ final class RokuPrivateListening {
         receiveTask = Task { [weak self] in
             while let self, !Task.isCancelled {
                 do {
-                    let text = try await self.controlSocket?.receive() ?? ""
+                    let text = try await self.socket?.receive() ?? ""
                     await self.handleControlMessage(text)
                 } catch {
                     if self.isListening || self.audioWaiter != nil {
@@ -185,7 +185,7 @@ final class RokuPrivateListening {
         payload["request-id"] = String(requestID)
         guard let data = try? JSONSerialization.data(withJSONObject: payload),
               let text = String(data: data, encoding: .utf8) else { return }
-        try? await controlSocket?.send(text)
+        try? await socket?.send(text)
     }
 
     private func openSockets() throws {
@@ -341,7 +341,7 @@ final class RokuPrivateListening {
     }
 
     private static func bindUDP(port: UInt16) throws -> Int32 {
-        let socketFD = Darwin.socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)
+        let socketFD = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)
         guard socketFD >= 0 else { throw PrivateListeningError.socketFailed }
         var reuse: Int32 = 1
         setsockopt(socketFD, SOL_SOCKET, SO_REUSEADDR, &reuse, socklen_t(MemoryLayout<Int32>.size))
