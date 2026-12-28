@@ -25,8 +25,6 @@ enum WebSocketError: LocalizedError {
 /// Minimal WebSocket client that omits the Origin header, which LG webOS TVs reject.
 final class WebSocketClient: @unchecked Sendable {
     private let url: URL
-    private let subprotocol: String?
-    private let origin: String?
     private let queue = DispatchQueue(label: "tvremote.websocket")
     private var connection: NWConnection?
     private var buffer = Data()
@@ -40,10 +38,8 @@ final class WebSocketClient: @unchecked Sendable {
         url.scheme?.lowercased() == "wss"
     }
 
-    init(url: URL, subprotocol: String? = nil, origin: String? = nil) {
+    init(url: URL) {
         self.url = url
-        self.subprotocol = subprotocol
-        self.origin = origin
     }
 
     func connect(timeout: TimeInterval = 8) async throws {
@@ -164,22 +160,16 @@ final class WebSocketClient: @unchecked Sendable {
         let rawHost = url.host ?? ""
         let host = rawHost.contains(":") ? "[\(rawHost)]" : rawHost
         let port = url.port ?? ((url.scheme == "wss") ? 443 : 80)
-        var request = """
+        let request = """
         GET \(path)\(query) HTTP/1.1\r
         Host: \(host):\(port)\r
         Upgrade: websocket\r
         Connection: Upgrade\r
         Sec-WebSocket-Key: \(key)\r
         Sec-WebSocket-Version: 13\r
+        \r
 
         """
-        if let subprotocol, !subprotocol.isEmpty {
-            request += "Sec-WebSocket-Protocol: \(subprotocol)\r\n"
-        }
-        if let origin, !origin.isEmpty {
-            request += "Origin: \(origin)\r\n"
-        }
-        request += "\r\n"
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             connection.send(content: Data(request.utf8), completion: .contentProcessed { error in
                 if let error {

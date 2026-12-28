@@ -12,22 +12,9 @@ protocol TVRemoteClient: AnyObject {
     var inputs: [TVInput] { get }
     var lastCommand: String { get }
 
-    var privateListeningSupport: PrivateListeningSupport { get }
-    var isPrivateListening: Bool { get }
-    var privateListeningStatus: String { get }
-
     func connect() async
     func disconnect()
     func send(_ command: RemoteCommand) async
     func refreshState() async
     func switchInput(_ input: TVInput) async
-    func togglePrivateListening() async
-}
-
-extension TVRemoteClient {
-    var privateListeningSupport: PrivateListeningSupport { .unavailable(PrivateListeningSupport.unsupportedBrandMessage(for: device.brand)) }
-    var isPrivateListening: Bool { false }
-    var privateListeningStatus: String { "" }
-
-    func togglePrivateListening() async {}
 }
