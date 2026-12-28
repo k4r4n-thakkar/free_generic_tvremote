@@ -10,7 +10,6 @@ A free iOS TV remote for compatible webOS, Samsung, and Roku TVs. It talks to th
 - Power, volume, mute, channels, D-pad, Home/Back, media keys, number pad
 - Launch apps, switch inputs, and type text
 - Use the pointer touchpad on webOS and Samsung TVs
-- Try **Demo Living Room TV** with no hardware
 
 ## Requirements
 
@@ -23,8 +22,6 @@ A free iOS TV remote for compatible webOS, Samsung, and Roku TVs. It talks to th
 1. Open `TVRemote.xcodeproj` in Xcode.
 2. Choose an iPhone simulator, such as **iPhone 16**.
 3. Press Run.
-
-Demo Living Room TV is always available so you can tap every remote button without a physical television.
 
 On first launch, allow Local Network access if iOS asks. Tap **Scan for TVs** if the list is empty.
 

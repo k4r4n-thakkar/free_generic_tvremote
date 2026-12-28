@@ -24,7 +24,6 @@ struct DeviceListView: View {
                                 .background(Theme.panel)
                                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                         }
-                        demoCard
                         scanCard
                         deviceSection(title: "Saved TVs", devices: model.savedDevices)
                         deviceSection(
@@ -81,38 +80,6 @@ struct DeviceListView: View {
             Text("No account, no ads, and no cloud. Compatible with webOS, Samsung, and Roku TVs on the same network.")
                 .foregroundStyle(Theme.muted)
         }
-    }
-
-    private var demoCard: some View {
-        Button {
-            Haptics.press()
-            Task { await model.openDemo() }
-        } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "play.tv.fill")
-                    .font(.title2)
-                    .foregroundStyle(Theme.accent)
-                    .frame(width: 44, height: 44)
-                    .background(Theme.button)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Demo Living Room TV")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                    Text("Try every remote button without a TV")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.muted)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(Theme.muted)
-            }
-            .padding(16)
-            .background(Theme.panel)
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint("Opens a demo television so you can try the remote")
     }
 
     private var scanCard: some View {
