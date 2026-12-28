@@ -9,7 +9,6 @@ struct AboutView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     section(title: "About") {
                         Text("Free TV Remote controls a compatible webOS, Samsung, or Roku TV on the same Wi-Fi. There is no account, no ads, and no cloud service.")
-                        Text("Use Demo Living Room TV to try every button without a television.")
                     }
                     section(title: "Privacy") {
                         Text(AppSupport.privacyPolicy)

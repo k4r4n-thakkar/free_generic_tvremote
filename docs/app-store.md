@@ -37,8 +37,6 @@ Use power, volume, mute, channels, the directional pad, Home, Back, media keys, 
 
 After the first successful connection, opening the app reconnects to that TV. If the connection drops, the app retries on its own.
 
-No TV nearby? Open Demo Living Room TV and try every remote button.
-
 Free TV Remote does not create an account, show ads, or send TV commands to the internet. Discovery and control stay on your local Wi-Fi.
 
 Free TV Remote is independent and is not affiliated with any television manufacturer.
@@ -49,14 +47,12 @@ tv,remote,roku,samsung,webos,wifi,television,control
 
 ## Review notes
 
-This app controls TVs on the local Wi-Fi network. A physical TV is not required for review.
+This app controls TVs on the local Wi-Fi network. A compatible webOS, Samsung, or Roku TV on the same Wi-Fi is required to use the remote.
 
 1. Open the app.
 2. If iOS asks for Local Network access, allow it.
-3. Tap Demo Living Room TV.
-4. Use the remote buttons. The demo television on screen responds to volume, channels, Home, and app launches.
-
-To review a real TV, the iPhone and the TV must be on the same Wi-Fi. webOS and Samsung TVs show a pairing prompt on first connect. Roku TVs need Settings → System → Advanced system settings → Control by mobile apps set to Enabled.
+3. Tap Scan for TVs, or add the TV by IP address.
+4. On webOS or Samsung, accept the pairing prompt on the TV. On Roku, enable Settings → System → Advanced system settings → Control by mobile apps.
 
 The app does not require an account or a login.
 
@@ -78,7 +74,7 @@ The app uses only standard HTTPS and local network encryption provided by iOS. `
 
 Capture these from the Simulator or a device before submitting:
 
-- iPhone 6.9-inch or 6.5-inch: device list, demo remote, About & Privacy
+- iPhone 6.9-inch or 6.5-inch: device list, remote, About & Privacy
 - iPad 13-inch: the same three screens, because the app supports iPad
 
 ## Archive
