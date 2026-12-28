@@ -15,7 +15,7 @@ enum AppSupport {
     static let privacyPolicy = """
     Free TV Remote does not create accounts, show ads, or send analytics.
 
-    The app talks only to TVs on your local Wi-Fi after you allow Local Network access. Pairing keys stay on this device in the Keychain. Saved TV names, IP addresses, and the last TV you connected to stay in the app’s local storage so the app can reconnect when you open it.
+    The app talks only to TVs on your local Wi-Fi after you allow Local Network access. On a supported Roku TV, private listening plays that TV’s sound on this phone. The app does not record or upload that audio. Pairing keys stay on this device in the Keychain. Saved TV names, IP addresses, and the last TV you connected to stay in the app’s local storage so the app can reconnect when you open it.
 
     The app does not collect, sell, or share personal data with the developer or any third party. Uninstalling the app deletes this on-device data.
 

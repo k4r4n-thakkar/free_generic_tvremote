@@ -11,6 +11,7 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
     @State private var showTouchpad = false
     @State private var showInputs = false
     @State private var keyboardText = ""
+    @State private var listeningMessage: String?
 
     var body: some View {
         ZStack {
@@ -23,6 +24,7 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
                         DemoTVScreen(client: demoClient)
                     }
                     powerRow
+                    listeningRow
                     rockerRow
                     dpad
                     navRow
@@ -38,6 +40,14 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
         .sheet(isPresented: $showApps) { AppsView(client: client) }
         .sheet(isPresented: $showTouchpad) { TouchpadView(client: client) }
         .sheet(isPresented: $showKeyboard) { keyboardSheet }
+        .alert("Private listening", isPresented: Binding(
+            get: { listeningMessage != nil },
+            set: { if !$0 { listeningMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) { listeningMessage = nil }
+        } message: {
+            Text(listeningMessage ?? "")
+        }
         .confirmationDialog("Input", isPresented: $showInputs, titleVisibility: .visible) {
             ForEach(client.inputs) { input in
                 Button(input.name) {
@@ -124,6 +134,44 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
             RemoteButton(title: "Mute", systemName: client.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill") {
                 Task { await client.send(.mute) }
             }
+        }
+    }
+
+    private var listeningRow: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            RemoteButton(
+                title: client.isPrivateListening ? "Stop Listening" : "Listen Privately",
+                systemName: client.isPrivateListening ? "headphones" : "headphones",
+                fill: client.isPrivateListening ? Theme.accent : Theme.button,
+                height: 56
+            ) {
+                Task { await toggleListening() }
+            }
+            Text(listeningCaption)
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var listeningCaption: String {
+        if client.isPrivateListening {
+            return client.privateListeningStatus.isEmpty ? "TV sound is playing on this phone." : client.privateListeningStatus
+        }
+        if !client.privateListeningStatus.isEmpty {
+            return client.privateListeningStatus
+        }
+        return client.privateListeningSupport.message
+    }
+
+    private func toggleListening() async {
+        if !client.privateListeningSupport.isAvailable {
+            listeningMessage = client.privateListeningSupport.message
+            return
+        }
+        await client.togglePrivateListening()
+        if !client.isPrivateListening, !client.privateListeningStatus.isEmpty, client.privateListeningStatus != "Listening on this phone" {
+            listeningMessage = client.privateListeningStatus
         }
     }
 

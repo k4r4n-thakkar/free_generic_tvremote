@@ -18,6 +18,15 @@ final class RokuTVClient: ObservableObject, TVRemoteClient {
         TVInput(id: "InputAV1", name: "AV")
     ]
     @Published private(set) var lastCommand = ""
+    @Published private(set) var supportsPrivateListening = false
+    @Published private(set) var isPrivateListening = false
+    @Published private(set) var privateListeningStatus = ""
+
+    private var privateListening: RokuPrivateListening?
+
+    var privateListeningSupport: PrivateListeningSupport {
+        supportsPrivateListening ? .available : .unavailable(PrivateListeningSupport.unsupportedBrandMessage(for: .roku))
+    }
 
     init(device: TVDevice) {
         self.device = device
@@ -36,8 +45,48 @@ final class RokuTVClient: ObservableObject, TVRemoteClient {
     }
 
     func disconnect() {
+        stopPrivateListening()
         if status == .connected || status.isBusy {
             status = .disconnected
+        }
+    }
+
+    func togglePrivateListening() async {
+        if isPrivateListening {
+            stopPrivateListening()
+            lastCommand = "Stopped private listening"
+            return
+        }
+        guard supportsPrivateListening else {
+            privateListeningStatus = PrivateListeningSupport.unsupportedBrandMessage(for: .roku)
+            lastCommand = privateListeningStatus
+            return
+        }
+        let session = RokuPrivateListening(host: device.host)
+        session.onStatus = { [weak self] status in
+            self?.privateListeningStatus = status
+        }
+        privateListening = session
+        privateListeningStatus = "Starting private listening…"
+        do {
+            try await session.start()
+            isPrivateListening = session.isListening
+            lastCommand = "Private listening"
+        } catch {
+            session.stop()
+            privateListening = nil
+            isPrivateListening = false
+            privateListeningStatus = error.localizedDescription
+            lastCommand = error.localizedDescription
+        }
+    }
+
+    private func stopPrivateListening() {
+        privateListening?.stop()
+        privateListening = nil
+        isPrivateListening = false
+        if privateListeningStatus == "Listening on this phone" || privateListeningStatus.hasPrefix("Starting") {
+            privateListeningStatus = ""
         }
     }
 
@@ -144,6 +193,9 @@ final class RokuTVClient: ObservableObject, TVRemoteClient {
             }
             if let power = TVBrandDetector.xmlValue(xml, tag: "power-mode") {
                 isPoweredOn = power.localizedCaseInsensitiveContains("PowerOn")
+            }
+            if let listening = TVBrandDetector.xmlValue(xml, tag: "supports-private-listening") {
+                supportsPrivateListening = listening.localizedCaseInsensitiveContains("true")
             }
         } catch {
             if required { throw error }

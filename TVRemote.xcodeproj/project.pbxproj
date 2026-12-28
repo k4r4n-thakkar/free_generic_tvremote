@@ -12,6 +12,9 @@
 		0A33C4D5E6F708192A3B4C5D /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A44D5E6F708192A3B4C5D6E /* KeychainStore.swift */; };
 		0A55E6F708192A3B4C5D6E7F /* AppSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A66F708192A3B4C5D6E7F80 /* AppSupport.swift */; };
 		0A77F8192A3B4C5D6E7F8091 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A88092A3B4C5D6E7F8091A2 /* AboutView.swift */; };
+		C1A101010101010101010101 /* PrivateListeningSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A101010101010101010102 /* PrivateListeningSupport.swift */; };
+		C1A101010101010101010103 /* OpusAudioDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A101010101010101010104 /* OpusAudioDecoder.swift */; };
+		C1A101010101010101010105 /* RokuPrivateListening.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A101010101010101010106 /* RokuPrivateListening.swift */; };
 		05B31F1613E11953FCF1C2EE /* ConnectionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78AF4737EA3053B112D8A06 /* ConnectionStatus.swift */; };
 		072C4823849D77E8DDE2E832 /* WebSocketClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A306690368D30FFB0A00E710 /* WebSocketClient.swift */; };
 		0894F7B5EC3C44C2D7DBBC72 /* TVDiscoveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2563AF9FD33AC6CF0DFBD49 /* TVDiscoveryService.swift */; };
@@ -50,6 +53,9 @@
 		0A44D5E6F708192A3B4C5D6E /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		0A66F708192A3B4C5D6E7F80 /* AppSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSupport.swift; sourceTree = "<group>"; };
 		0A88092A3B4C5D6E7F8091A2 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		C1A101010101010101010102 /* PrivateListeningSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivateListeningSupport.swift; sourceTree = "<group>"; };
+		C1A101010101010101010104 /* OpusAudioDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpusAudioDecoder.swift; sourceTree = "<group>"; };
+		C1A101010101010101010106 /* RokuPrivateListening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RokuPrivateListening.swift; sourceTree = "<group>"; };
 		141C9B1D8A76ECB208C1DCA1 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		1CBAA70AFE690E4A7EF1553C /* DemoTVClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTVClient.swift; sourceTree = "<group>"; };
 		216A4B465BAD6D994303DB54 /* RemoteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteButton.swift; sourceTree = "<group>"; };
@@ -130,6 +136,8 @@
 				1B22D3E4F5061728394A5B6C /* LocalHTTPClient.swift */,
 				B2C3D4E5F60718293A4B5C6D /* LocalNetworkAccess.swift */,
 				698BFFDCE2780FEC0A6B0F48 /* NetworkInfo.swift */,
+				C1A101010101010101010104 /* OpusAudioDecoder.swift */,
+				C1A101010101010101010106 /* RokuPrivateListening.swift */,
 				1B88294A5B6C7D8E9F001122 /* RokuTVClient.swift */,
 				1B660728394A5B6C7D8E9F00 /* SamsungTVClient.swift */,
 				1B44F5061728394A5B6C7D8E /* TVBrandDetector.swift */,
@@ -173,6 +181,7 @@
 				5B6751C49DFF5797D23B1D87 /* TVAppItem.swift */,
 				3D5BF0E08297B896C50F1F30 /* TVBrand.swift */,
 				7DD3F4E987E227ABB910EA0D /* TVDevice.swift */,
+				C1A101010101010101010102 /* PrivateListeningSupport.swift */,
 				8CAD01877D0BB529B3DAAB7D /* TVInput.swift */,
 			);
 			path = Models;
@@ -289,6 +298,9 @@
 				1B11C2D3E4F5061728394A5B /* LocalHTTPClient.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* LocalNetworkAccess.swift in Sources */,
 				14D36D3FF6192B6DC6749546 /* NetworkInfo.swift in Sources */,
+				C1A101010101010101010101 /* PrivateListeningSupport.swift in Sources */,
+				C1A101010101010101010103 /* OpusAudioDecoder.swift in Sources */,
+				C1A101010101010101010105 /* RokuPrivateListening.swift in Sources */,
 				1B7718394A5B6C7D8E9F0011 /* RokuTVClient.swift in Sources */,
 				1B55F61728394A5B6C7D8E9F /* SamsungTVClient.swift in Sources */,
 				1B33E4F5061728394A5B6C7D /* TVBrandDetector.swift in Sources */,

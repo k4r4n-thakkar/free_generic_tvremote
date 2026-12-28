@@ -10,6 +10,7 @@ A free iOS TV remote for compatible webOS, Samsung, and Roku TVs. It talks to th
 - Power, volume, mute, channels, D-pad, Home/Back, media keys, number pad
 - Launch apps, switch inputs, and type text
 - Use the pointer touchpad on webOS and Samsung TVs
+- Listen privately on supported Roku TVs, which plays the TV sound on the phone and mutes the TV speakers
 
 ## Requirements
 

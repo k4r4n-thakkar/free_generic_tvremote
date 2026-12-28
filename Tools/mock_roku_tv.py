@@ -34,6 +34,7 @@ class RokuHandler(BaseHTTPRequestHandler):
   <wifi-mac>aa:bb:cc:dd:ee:11</wifi-mac>
   <power-mode>PowerOn</power-mode>
   <vendor-name>Roku</vendor-name>
+  <supports-private-listening>true</supports-private-listening>
 </device-info>
 """.encode("utf-8")
             self._send(200, body, "text/xml")
