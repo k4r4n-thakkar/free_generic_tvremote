@@ -50,6 +50,9 @@ struct RootView: View {
             if let command = launchCommand(from: args) {
                 await model.sendToActiveRemote(command)
             }
+            if args.contains("-listen") {
+                await model.rokuClient?.togglePrivateListening()
+            }
         }
     }
 
