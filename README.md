@@ -5,7 +5,7 @@ A free iOS TV remote for compatible webOS, Samsung, and Roku TVs. It talks to th
 ## What you can do
 
 - Scan the local network for TVs, or add a TV by IP
-- Pair with webOS and Samsung TVs by accepting the prompt on the TV
+- Pair with a webOS TV by entering the code shown on the TV, or accept the prompt on a Samsung TV
 - Control Roku TVs over the local External Control Protocol
 - Power, volume, mute, channels, D-pad, Home/Back, media keys, number pad
 - Launch apps, switch inputs, and type text
@@ -52,7 +52,7 @@ Then in the Simulator, tap **Add IP**, choose the matching TV type, and enter `1
 1. Turn the TV on and connect the iPhone (or Simulator Mac) to the same Wi-Fi.
 2. Open the app and allow Local Network access.
 3. Tap **Scan for TVs**, or add the TV IP from the TV’s network settings.
-4. On webOS or Samsung, accept the pairing prompt on the TV.
+4. On webOS, enter the pairing code shown on the TV. On Samsung, accept the pairing prompt on the TV.
 5. On Roku, enable **Settings → System → Advanced system settings → Control by mobile apps**.
 6. For power-on from standby, enable the TV’s mobile power-on or Wake-on-LAN option.
 7. After the first successful connection, opening the app reconnects to that TV automatically. If the TV is briefly unreachable, the app retries on its own.

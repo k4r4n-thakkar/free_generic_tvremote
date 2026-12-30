@@ -31,7 +31,7 @@ Control a compatible webOS, Samsung, or Roku TV from your iPhone or iPad. No acc
 
 Free TV Remote turns your iPhone or iPad into a Wi-Fi remote for compatible smart TVs.
 
-Scan your local network, or add a TV by IP address. Pair with a webOS or Samsung TV by accepting the prompt on the television. On Roku, turn on control by mobile apps.
+Scan your local network, or add a TV by IP address. Pair with a webOS TV by entering the code shown on the television. Pair with a Samsung TV by accepting the prompt on the television. On Roku, turn on control by mobile apps.
 
 Use power, volume, mute, channels, the directional pad, Home, Back, media keys, and the number pad. Launch apps, switch inputs, and type text. webOS and Samsung TVs also support the pointer touchpad.
 
@@ -52,7 +52,7 @@ This app controls TVs on the local Wi-Fi network. A compatible webOS, Samsung, o
 1. Open the app.
 2. If iOS asks for Local Network access, allow it.
 3. Tap Scan for TVs, or add the TV by IP address.
-4. On webOS or Samsung, accept the pairing prompt on the TV. On Roku, enable Settings → System → Advanced system settings → Control by mobile apps.
+4. On webOS, enter the pairing code shown on the TV. On Samsung, accept the pairing prompt on the TV. On Roku, enable Settings → System → Advanced system settings → Control by mobile apps.
 
 The app does not require an account or a login.
 

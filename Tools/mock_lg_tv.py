@@ -18,6 +18,7 @@ HOST = "0.0.0.0"
 PORT = 3000
 GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 CLIENT_KEY = "mock-lg-client-key"
+PAIRING_PIN = "12345678"
 CURRENT_HOST = f"127.0.0.1:{PORT}"
 
 state = {
@@ -126,6 +127,30 @@ def handle_ssap(conn: socket.socket, message: dict) -> None:
     msg_type = message.get("type")
     msg_id = message.get("id")
     if msg_type == "register":
+        payload = message.get("payload") or {}
+        pairing_type = str(payload.get("pairingType") or "PROMPT").upper()
+        if payload.get("client-key") == CLIENT_KEY:
+            send_json(
+                conn,
+                {
+                    "type": "registered",
+                    "id": msg_id,
+                    "payload": {"client-key": CLIENT_KEY},
+                },
+            )
+            log("Reconnected mock LG TV")
+            return
+        if pairing_type == "PIN":
+            send_json(
+                conn,
+                {
+                    "type": "response",
+                    "id": msg_id,
+                    "payload": {"pairingType": "PIN", "returnValue": True},
+                },
+            )
+            log(f"Mock LG TV is showing pairing code {PAIRING_PIN}")
+            return
         send_json(
             conn,
             {
@@ -192,6 +217,23 @@ def handle_ssap(conn: socket.socket, message: dict) -> None:
         log(f"Toast: {payload.get('message')}")
     elif uri.endswith("/insertText"):
         log(f"Typed: {payload.get('text')}")
+    elif uri.endswith("/setPin"):
+        pin = str(payload.get("pin") or "")
+        if pin != PAIRING_PIN:
+            send_json(conn, {"type": "error", "id": msg_id, "error": "Invalid PIN"})
+            log("Rejected mock pairing code")
+            return
+        send_json(conn, {"type": "response", "id": msg_id, "payload": {"returnValue": True}})
+        send_json(
+            conn,
+            {
+                "type": "registered",
+                "id": "register_0",
+                "payload": {"client-key": CLIENT_KEY},
+            },
+        )
+        log("Paired mock LG TV with PIN")
+        return
 
     send_json(conn, {"type": "response", "id": msg_id, "payload": response})
 

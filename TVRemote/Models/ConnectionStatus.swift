@@ -12,7 +12,7 @@ enum ConnectionStatus: Equatable {
         switch self {
         case .idle: return "Ready"
         case .connecting: return "Connecting…"
-        case .pairing: return "Accept the prompt on the TV"
+        case .pairing: return "Finish pairing on the TV"
         case .connected: return "Connected"
         case .disconnected: return "Disconnected"
         case .failed(let message): return message

@@ -46,7 +46,17 @@ struct RootView: View {
             }
         } else if let index = args.firstIndex(of: "-connect"), args.indices.contains(index + 1) {
             let brand = launchBrand(from: args)
-            await model.addManual(host: args[index + 1], name: "TV", brand: brand)
+            let connectTask = Task {
+                await model.addManual(host: args[index + 1], name: "TV", brand: brand)
+            }
+            if let pinIndex = args.firstIndex(of: "-pin"), args.indices.contains(pinIndex + 1) {
+                for _ in 0..<40 {
+                    if model.lgClient?.needsPairingPIN == true { break }
+                    try? await Task.sleep(nanoseconds: 250_000_000)
+                }
+                await model.lgClient?.submitPairingPIN(args[pinIndex + 1])
+            }
+            await connectTask.value
             if let command = launchCommand(from: args) {
                 await model.sendToActiveRemote(command)
             }

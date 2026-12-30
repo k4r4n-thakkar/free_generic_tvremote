@@ -11,6 +11,7 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
     @State private var showTouchpad = false
     @State private var showInputs = false
     @State private var keyboardText = ""
+    @State private var pairingPIN = ""
 
     var body: some View {
         ZStack {
@@ -19,6 +20,9 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
                 VStack(spacing: 10) {
                     topBar
                     statusCard
+                    if client.needsPairingPIN {
+                        pairingPINCard
+                    }
                     if let demoClient {
                         DemoTVScreen(client: demoClient)
                     }
@@ -69,7 +73,7 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
 
     private var statusCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(client.status.label)
+            Text(statusLabel)
                 .font(.subheadline.weight(.semibold))
             HStack {
                 Text(client.isPoweredOn ? "On" : "Off")
@@ -102,6 +106,46 @@ struct RemoteView<Client: ObservableObject & TVRemoteClient>: View {
                 }
                 .font(.caption.weight(.semibold))
             }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Theme.panel)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private var statusLabel: String {
+        if client.needsPairingPIN {
+            return "Enter the code shown on the TV"
+        }
+        if client.status == .pairing {
+            return "Accept the prompt on the TV"
+        }
+        return client.status.label
+    }
+
+    private var pairingPINCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("The TV is showing a pairing code. Enter it here. You do not need the original remote.")
+                .font(.caption)
+                .foregroundStyle(Theme.muted)
+            TextField("Pairing code", text: $pairingPIN)
+                .keyboardType(.numberPad)
+                .textFieldStyle(.roundedBorder)
+            if !client.pairingPINError.isEmpty {
+                Text(client.pairingPINError)
+                    .font(.caption)
+                    .foregroundStyle(Theme.accent)
+            }
+            Button("Pair") {
+                Task {
+                    await client.submitPairingPIN(pairingPIN)
+                    if client.status == .connected {
+                        pairingPIN = ""
+                    }
+                }
+            }
+            .font(.headline)
+            .disabled(pairingPIN.filter(\.isNumber).isEmpty)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
