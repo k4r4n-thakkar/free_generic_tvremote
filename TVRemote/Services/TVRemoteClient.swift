@@ -11,10 +11,20 @@ protocol TVRemoteClient: AnyObject {
     var apps: [TVAppItem] { get }
     var inputs: [TVInput] { get }
     var lastCommand: String { get }
+    var needsPairingPIN: Bool { get }
+    var pairingPINError: String { get }
 
     func connect() async
     func disconnect()
     func send(_ command: RemoteCommand) async
     func refreshState() async
     func switchInput(_ input: TVInput) async
+    func submitPairingPIN(_ pin: String) async
+}
+
+extension TVRemoteClient {
+    var needsPairingPIN: Bool { false }
+    var pairingPINError: String { "" }
+
+    func submitPairingPIN(_ pin: String) async {}
 }

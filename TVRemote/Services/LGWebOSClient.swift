@@ -11,6 +11,8 @@ final class LGWebOSClient: ObservableObject, TVRemoteClient {
     @Published private(set) var apps: [TVAppItem] = TVAppItem.lgPresets
     @Published private(set) var inputs: [TVInput] = []
     @Published private(set) var lastCommand = ""
+    @Published private(set) var needsPairingPIN = false
+    @Published private(set) var pairingPINError = ""
 
     private var socket: WebSocketClient?
     private var pointer: WebSocketClient?
@@ -50,6 +52,8 @@ final class LGWebOSClient: ObservableObject, TVRemoteClient {
         receiveTask = nil
         pairingWaiter?.resume(throwing: WebSocketError.closed)
         pairingWaiter = nil
+        needsPairingPIN = false
+        pairingPINError = ""
         pending.values.forEach { $0.resume(throwing: WebSocketError.closed) }
         pending.removeAll()
         pointer?.close()
@@ -205,11 +209,39 @@ final class LGWebOSClient: ObservableObject, TVRemoteClient {
         }
     }
 
+    func submitPairingPIN(_ pin: String) async {
+        let digits = pin.filter(\.isNumber)
+        guard needsPairingPIN, !digits.isEmpty else { return }
+        pairingPINError = ""
+        do {
+            _ = try await request(uri: "ssap://pairing/setPin", payload: ["pin": digits])
+        } catch {
+            if needsPairingPIN {
+                pairingPINError = "That code was not accepted. Check the TV and try again."
+            }
+        }
+    }
+
     private func register(on socket: WebSocketClient) async throws -> String {
+        do {
+            return try await register(on: socket, pairingType: "PIN")
+        } catch WebSocketError.timeout {
+            throw WebSocketError.timeout
+        } catch {
+            guard CredentialStore.shared.clientKey(for: device.host) == nil else { throw error }
+            needsPairingPIN = false
+            pairingPINError = ""
+            return try await register(on: socket, pairingType: "PROMPT")
+        }
+    }
+
+    private func register(on socket: WebSocketClient, pairingType: String) async throws -> String {
+        needsPairingPIN = false
+        pairingPINError = ""
         status = .pairing
         var payload: [String: Any] = [
             "forcePairing": false,
-            "pairingType": "PROMPT",
+            "pairingType": pairingType,
             "manifest": Self.unsignedManifest
         ]
         if let key = CredentialStore.shared.clientKey(for: device.host) {
@@ -226,9 +258,10 @@ final class LGWebOSClient: ObservableObject, TVRemoteClient {
         return try await withCheckedThrowingContinuation { continuation in
             pairingWaiter = continuation
             Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 60_000_000_000)
+                try? await Task.sleep(nanoseconds: 180_000_000_000)
                 if let waiter = self.pairingWaiter {
                     self.pairingWaiter = nil
+                    self.needsPairingPIN = false
                     waiter.resume(throwing: WebSocketError.timeout)
                 }
             }
@@ -265,20 +298,32 @@ final class LGWebOSClient: ObservableObject, TVRemoteClient {
         if type == "registered" {
             if let key = payload["client-key"] as? String, let waiter = pairingWaiter {
                 pairingWaiter = nil
+                needsPairingPIN = false
+                pairingPINError = ""
                 waiter.resume(returning: key)
             }
             return
         }
 
-        if type == "error", pairingWaiter != nil {
+        if type == "response", let pairingType = payload["pairingType"] as? String {
+            let normalized = pairingType.uppercased()
+            if normalized == "PIN" || normalized == "LGSWITCH-PIN" {
+                needsPairingPIN = true
+                status = .pairing
+                return
+            }
+            if normalized == "PROMPT" || normalized == "COMBINED" {
+                needsPairingPIN = normalized == "COMBINED"
+                status = .pairing
+                return
+            }
+        }
+
+        if type == "error", pairingWaiter != nil, pending[id ?? ""] == nil {
             let message = json["error"] as? String ?? "Pairing was rejected."
             pairingWaiter?.resume(throwing: WebSocketError.transport(message))
             pairingWaiter = nil
-            return
-        }
-
-        if type == "response", payload["pairingType"] as? String == "PROMPT" {
-            status = .pairing
+            needsPairingPIN = false
             return
         }
 
